@@ -1,0 +1,14 @@
+.gcloudignore
+.git
+.github
+.chrome-smoke
+.chrome-smoke-loaded
+node_modules
+dist
+dist-server
+coverage
+.env
+.env.*
+*.log
+*.png
+*.tsbuildinfo
