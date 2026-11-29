@@ -44,7 +44,6 @@ Requirements: Node.js 22+ and Google Cloud Application Default Credentials, or a
 
 ```bash
 npm install
-copy .env.example .env
 npm run dev
 ```
 
@@ -52,14 +51,15 @@ Open `http://localhost:5173`. Without model credentials, the app intentionally u
 
 ### Vertex AI configuration
 
-```env
-GOOGLE_CLOUD_PROJECT=your-project-id
-GOOGLE_CLOUD_LOCATION=us-central1
-GOOGLE_GENAI_USE_ENTERPRISE=true
-GEMINI_MODEL=gemini-2.5-flash
+```powershell
+gcloud auth application-default login
+$env:GOOGLE_CLOUD_PROJECT='your-project-id'
+$env:GOOGLE_CLOUD_LOCATION='us-central1'
+$env:GEMINI_MODEL='gemini-2.5-flash'
+npm.cmd run dev
 ```
 
-For local ADC: `gcloud auth application-default login`. For Cloud Run, grant the runtime service account **Vertex AI User**; do not create or commit a service-account key.
+For Cloud Run, grant the runtime service account **Vertex AI User**; do not create or commit a service-account key.
 
 ## Quality checks
 
